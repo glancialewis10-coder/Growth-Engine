@@ -1,6 +1,10 @@
 output/
 __pycache__/
 .env*
+!.env.example
 node_modules/
 .next/
 lead_engine/reviews/
+next-env.d.ts
+*.tsbuildinfo
+.data/

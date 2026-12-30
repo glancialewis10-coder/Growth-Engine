@@ -1,0 +1,6 @@
+export const metadata = { title: "Datenschutz / Privacy" };
+export default function Page() {
+  return <main className="wrap page"><h1>Datenschutz</h1><p>Diese Seite ist eine Demo für eine Fallstudie und keine offizielle Seite von Bella&amp;Bona. Bitte geben Sie nur Testdaten ein.</p>
+    <p>Gespeichert werden Name, Firma, E-Mail, Zahl der Mitarbeitenden, Postleitzahl und Ihre Angaben im Rechner, um die Rechnung zu schicken. Weitere E-Mails gibt es nur, wenn Sie das ankreuzen und bestätigen. Die Daten liegen in einer Datenbank bei Supabase, die Seite läuft bei Vercel, E-Mails verschickt Resend. Nach dem Auswahlverfahren werden alle Einträge gelöscht. Es gibt keine Werbe-Cookies und kein Tracking.</p>
+    <div lang="en" style={{ display: "grid", gap: 18 }}><h2>Privacy</h2><p>This is a demo for a case study, not an official Bella&amp;Bona page. Please enter test data only.</p><p>We store name, company, email, headcount, postcode and your calculator entries in order to send the calculation. Further emails are sent only if you tick the box and confirm. Data is stored with Supabase, the site runs on Vercel and email is sent by Resend. All entries are deleted after the selection process. There are no advertising cookies and no tracking.</p></div><p><a href="/">Zum Rechner / To the calculator</a></p></main>;
+}

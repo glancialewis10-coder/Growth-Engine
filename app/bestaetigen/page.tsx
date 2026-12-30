@@ -1,0 +1,6 @@
+// A button, not a one-click link: mail scanners open links on their own and would "confirm" for people.
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const { token = "", done, lang } = await searchParams, en = lang === "en";
+  if (done) return <main className="wrap page"><h1>{done === "1" ? (en ? "Confirmed" : "Bestätigt") : en ? "This link no longer works" : "Dieser Link gilt nicht mehr"}</h1><p>{done === "1" ? (en ? "You will receive our emails. A short reply is enough to stop them." : "Sie bekommen unsere E-Mails. Eine kurze Antwort genügt, um sie abzubestellen.") : en ? "It has already been used or is incomplete." : "Er wurde schon benutzt oder ist unvollständig."}</p></main>;
+  return <main className="wrap page"><h1>{en ? "Receive our emails?" : "E-Mails bekommen?"}</h1><p>{en ? "Confirm that Bella&Bona may email you about office lunch." : "Bestätigen Sie, dass Bella&Bona Ihnen E-Mails zum Mittagessen im Büro schicken darf."}</p><form method="post" action="/api/confirm"><input type="hidden" name="token" value={token} /><input type="hidden" name="lang" value={en ? "en" : "de"} /><button className="go">{en ? "Confirm emails" : "E-Mails bestätigen"}</button></form></main>;
+}
