@@ -100,9 +100,9 @@ def address(docs, ads):
     a = ads[0].get("arbeitsort") or {}
     if a.get("ort"): return {"value": " ".join(str(x) for x in (a.get("strasse"), a.get("plz"), a["ort"]) if x), "source": find.ad_link(ads[0]["refnr"])}
 
-def industry(docs, details, s):
-    lab = " ".join(f"{d.get('branche') or ''} {d.get('branchengruppe') or ''}" for d in details).lower()
-    for blob, src in ((lab, "job board industry field"), (" ".join(t[:3000] for _, t in docs[:1]).lower(), docs[0][0] if docs else None)):
-        hits = {n: sum(blob.count(w) for w in ws) for n, ws in s["industries"].items()}
+def industry(docs, ads_text, s):
+    """Most frequent industry words on the home page; the job ad is used only when the site says nothing."""
+    for url, t in docs[:1] + ads_text[:1]:
+        hits = {n: sum(t[:4000].lower().count(w) for w in ws) for n, ws in s["industries"].items()}
         n = max(hits, key=hits.get)
-        if hits[n]: return {"value": n, "source": src}
+        if hits[n]: return {"value": n, "source": url}
