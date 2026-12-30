@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timezone
 from pathlib import Path
 from . import find, enrich, http
+from .clean import clean
 from .score import score
 
 HERE = Path(__file__).parent
@@ -26,16 +27,20 @@ def build(c, osm, city, s, today):
            "openings": max(len(ads), listed), "found_by": "job board" if ads else "OpenStreetMap", "pages_read": len(docs), "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if hr: out["office_hr_ad"] = {"title": hr.get("titel") or hr.get("beruf"), "date": hr.get("aktuelleVeroeffentlichungsdatum") or today.isoformat(), "source": find.ad_link(hr["refnr"])}
     elif own_hr: out["office_hr_ad"] = {"title": own_hr[0], "date": None, "source": own_hr[1]}
-    return score(out, s, today)
+    return out
+
+def rank(rows, s, today):
+    order = {"target": 0, "canteen alternative": 1, "branch office": 2, "check headcount": 3, "too small": 4}
+    return sorted((score(r, s, today) for r in rows), key=lambda r: (order[r["list"]], -r["score"], -len(r["signals"]), -((r["staff"] or {}).get("on_site") or 0), r["name"]))
 
 def write(rows, out, city):
     out.mkdir(parents=True, exist_ok=True); slug = find.key(city).replace(" ", "-")
     (out / f"{slug}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
     g = lambda r, f, k="value": (r.get(f) or {}).get(k, "")
     with open(out / f"{slug}.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f); w.writerow(["Rank", "Company", "Score", "List", "Signals", "Website", "Address", "Staff", "Staff scope", "Staff source", "Industry", "Canteen", "Canteen source", "Contact", "Contact role", "Contact source", "Job ad", "Job ad date", "Job ad link", "Openings", "Score breakdown"])
+        w = csv.writer(f); w.writerow(["Rank", "Company", "Score", "List", "Signals", "Website", "Address", "Staff on site (estimate)", "How estimated", "Staff source", "Industry", "Canteen", "Canteen source", "Contact", "Contact role", "Contact source", "Job ad", "Job ad date", "Job ad link", "Openings", "Score breakdown", "Checked by hand", "Note"])
         for i, r in enumerate(rows, 1):
-            w.writerow([i, r["name"], r["score"], r["list"], "; ".join(r["signals"]), r["website"], g(r, "address"), g(r, "staff"), g(r, "staff", "scope"), g(r, "staff", "source"), g(r, "industry"), g(r, "canteen"), g(r, "canteen", "source"), g(r, "contact", "name"), g(r, "contact", "role"), g(r, "contact", "source"), g(r, "office_hr_ad", "title"), g(r, "office_hr_ad", "date"), g(r, "office_hr_ad", "source"), r["openings"], "; ".join(f"{l['part']} {l['points']}/{l['max']}" for l in r["score_lines"])])
+            w.writerow([i, r["name"].strip(), r["score"], r["list"], "; ".join(r["signals"]), r["website"], g(r, "address"), g(r, "staff", "on_site") or ("50+" if g(r, "staff", "at_least_50") else ""), g(r, "staff", "basis"), g(r, "staff", "source"), g(r, "industry"), g(r, "canteen"), g(r, "canteen", "source"), g(r, "contact", "name"), g(r, "contact", "role"), g(r, "contact", "source"), g(r, "office_hr_ad", "title"), g(r, "office_hr_ad", "date"), g(r, "office_hr_ad", "source"), r["openings"], "; ".join(f"{l['part']} {l['points']}/{l['max']}" for l in r["score_lines"]), "yes" if r.get("checked_by_hand") else "", r.get("note", "")])
     return slug
 
 def push(rows):
@@ -70,14 +75,15 @@ def main(argv=None, today=None):
         for i, f in enumerate(as_completed([ex.submit(one, c) for c in pick]), 1):
             r = f.result()
             # map offices are kept only when their own site confirms the size; most are too small
-            if r and (r["found_by"] == "job board" or (r["staff"] or {}).get("value", 0) >= s["min_staff"]): rows.append(r); log(f"  {i}/{len(pick)}  score {r['score']:>3}  {r['name']}")
+            if r and (r["found_by"] == "job board" or (r["staff"] or {}).get("value", 0) >= s["min_staff"]): rows.append(r); log(f"  {i}/{len(pick)}  {r['name']}")
             elif i % 50 == 0: log(f"  {i}/{len(pick)}")
-    order = {"target": 0, "check headcount": 1, "canteen alternative": 2, "too small": 3}
-    rows.sort(key=lambda r: (order[r["list"]], -r["score"], r["name"]))
+    rows, dropped = clean(rows, a.city)
+    for name, why in dropped: log(f"  removed {name}: {why}")
+    rows = rank(rows, s, today)
     slug = write(rows, Path(a.out), a.city); push(rows)
-    fit = sum(r["list"] in ("target", "canteen alternative") for r in rows); two = sum(len(r["signals"]) >= 2 for r in rows)
-    log(f"4/4 Done. {len(rows)} ranked, {fit} with confirmed 50+ staff, {two} with two or more signals, {sum(bool(r['website']) for r in rows)} websites found -> {a.out}/{slug}.csv")
-    for i, r in enumerate(rows[:60], 1): log(f"{i:>3} {r['score']:>3} {r['list'][:8]:<8} {r['name'][:42]:<42} staff {(r['staff'] or {}).get('value', '?')} ({(r['staff'] or {}).get('scope', '-')[:4]}) canteen {r['canteen']['value']} | {', '.join(r['signals'])}")
+    fit = sum(r["list"] in ("target", "canteen alternative") and ((r["staff"] or {}).get("at_least_50") or ((r["staff"] or {}).get("on_site") or 0) >= s["min_staff"]) for r in rows); two = sum(len(r["signals"]) >= 2 for r in rows)
+    log(f"4/4 Done. {len(rows)} ranked, {fit} local with an estimated 50+ staff on site, {two} with two or more signals, {sum(bool(r['website']) for r in rows)} websites found -> {a.out}/{slug}.csv")
+    for i, r in enumerate(rows[:60], 1): log(f"{i:>3} {r['score']:>3} {r['list'][:8]:<8} {r['name'][:42]:<42} staff {(r['staff'] or {}).get('on_site') or '?'} canteen {r['canteen']['value']} | {', '.join(r['signals'])}")
     if fit < 50: log("NOTE: fewer than 50 confirmed fits. Raise the radius or max_companies_to_enrich.")
     return 0
 

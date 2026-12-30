@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlparse
 from . import http, find
 
 WANT = (("impressum", 1), ("imprint", 1), ("karriere", 2), ("career", 2), ("jobs", 2), ("benefits", 2), ("ueber-uns", 3), ("über uns", 3), ("unternehmen", 3), ("about", 3), ("news", 4), ("aktuell", 4), ("presse", 4))
-NAME = r"(?:(?:Dr|Prof|Dipl)\.?(?:-\w+\.?)?\s+)*[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?\s+(?:(?:von|van|de)\s+)?[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?"
+NAME = r"(?:(?:Dr|Prof|Dipl)\.?(?:-\w+\.?)?[ ]+)*[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?[ ]+(?:(?:von|van|de)[ ]+)?[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?"
 
 class _Text(HTMLParser):
     def __init__(s): super().__init__(); s.out, s.links, s.skip, s.href = [], [], 0, None
@@ -51,6 +51,9 @@ def _quote(t, m, pad=70): return re.sub(r"\s+", " ", t[max(0, m.start() - pad):m
 def staff(docs, city):
     """Prefers a number stated for this city. A company-wide number is kept but labelled."""
     best = None
+    for url, t in docs:
+        m = re.search(rf"davon\s+(?:rund\s+|ca\.\s+|etwa\s+)?(\d{{2,4}})\s+(?:Mitarbeit\w+\s+)?(?:am\s+Standort|am\s+Stammsitz|in)\s+{re.escape(city)}", t, re.I)
+        if m: return {"value": int(m[1]), "scope": "site", "source": url, "quote": _quote(t, m)}
     rx = re.compile(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d{2,6})\s*\+?\s*(?:engagierte\w*\s+|motivierte\w*\s+)?(?:Mitarbeit(?:er|ende)|Beschäftigte|Kolleg(?:en|innen)|employees)", re.I)
     for url, t in docs:
         for m in rx.finditer(t):
@@ -94,6 +97,7 @@ def contact(docs, ads_text):
         if m: return {"name": m.group(1), "role": "Managing director", "kind": "md", "source": url}
 
 def address(docs, ads, mapped=None):
+    if mapped and re.search(r"\b\d{5}\b", mapped): return {"value": mapped, "source": "OpenStreetMap"}  # the local office, not the head office
     for url, t in docs:
         m = re.search(r"([A-ZÄÖÜ][\w.\-äöüß ]{2,40}?(?:straße|str\.|weg|platz|allee|ring|gasse|damm|ufer)\s*\d+\s?[a-z]?)\s*[\n,]*\s*(?:D-)?(\d{5})\s+([A-ZÄÖÜ][\w\-äöüß]+)", t, re.I)
         if m: return {"value": f"{m[1].strip()}, {m[2]} {m[3]}", "source": url}

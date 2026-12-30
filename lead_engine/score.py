@@ -4,15 +4,15 @@ from datetime import date
 def score(c, s, today):
     P, lines = s["points"], []
     def add(part, pts, top, why): lines.append({"part": part, "points": pts, "max": top, "why": why})
-    st = c.get("staff"); n = st and st["value"]
-    if not n: add("Staff on site", P["staff_unknown"], 20, "Headcount not found")
+    st = c.get("staff"); n = (st or {}).get("on_site")
+    if not n: add("Staff on site", P["staff_unknown"] + (5 if (st or {}).get("at_least_50") else 0), 20, (st or {}).get("basis", "Headcount not found"))
     else:
-        pts = P["staff_100_500"] if 100 <= n <= 500 else P["staff_over_500"] if n > 500 else P["staff_50_99"] if n >= 50 else 0
-        if st["scope"] != "site": pts = round(pts * .75)
-        add("Staff on site", pts, 20, f"{n} staff ({'this city' if st['scope'] == 'site' else 'company-wide figure, reduced by a quarter'})")
+        pts = P["staff_100_500"] if 100 <= n <= 500 else P["staff_over_500"] if n > 500 else P["staff_50_99"] if n >= s["min_staff"] else 0
+        if st["basis"] != "stated for this site": pts = round(pts * .85)
+        add("Staff on site", pts, 20, f"About {n}: {st['basis']}")
     k = c["canteen"]["value"]; add("Canteen", P["canteen_" + k], 15, {"no": "States it has none", "yes": "Has a canteen", "unknown": "Not mentioned"}[k])
     i = c.get("industry"); add("Industry", P["industry"] if i else 0, 10, i["value"] if i else "Not a listed target industry")
-    add("Location", P["location"], 5, "Inside the search radius")
+    add("Location", P["location"] if c.get("local", True) else 0, 5, "Main address in the area" if c.get("local", True) else "Head office elsewhere")
     ad = c.get("office_hr_ad")
     if ad and not ad["date"]:
         add("Office or HR job ad", P["office_hr_ad"] // 2, 15, f"\"{ad['title']}\", on the careers page, no date")
@@ -29,5 +29,5 @@ def score(c, s, today):
     add("Data confidence", round(P["confidence"] * have / 6), 5, f"{have} of 6 fields sourced")
     c["score"], c["score_lines"] = sum(l["points"] for l in lines), lines
     c["signals"] = [x for x, ok in (("Office/HR job ad", ad), ("New or moved office", c.get("move")), ("Growing headcount", g >= s["growth_openings"]), ("Food or benefits mentioned", c.get("food"))) if ok]
-    c["list"] = "too small" if n and n < s["min_staff"] else "canteen alternative" if k == "yes" else "target" if n else "check headcount"
+    c["list"] = "too small" if n and n < s["min_staff"] else "canteen alternative" if k == "yes" else "branch office" if not c.get("local", True) else "target" if n or (st or {}).get("at_least_50") else "check headcount"
     return c
