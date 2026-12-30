@@ -1,0 +1,23 @@
+{
+  "searches": ["Office Manager", "Büroleitung", "Empfang", "Assistenz der Geschäftsführung", "Personalreferent", "HR Manager", "Facility Manager", "Softwareentwickler", "Projektmanager", "Controller", "Marketing Manager", "Vertriebsinnendienst"],
+  "office_hr_titles": ["office manag", "büroleit", "büromanag", "empfang", "feelgood", "workplace", "facility manag", "personalreferent", "personalleit", "personalmanag", "hr manag", "hr business", "people & culture", "people and culture"],
+  "max_companies_to_enrich": 90,
+  "min_staff": 50,
+  "job_ad_fresh_days": 30,
+  "growth_openings": 5,
+  "exclude_names": ["zeitarbeit", "personaldienst", "personalservice", "personalvermittlung", "personalberatung", "recruiting", "randstad", "adecco", "manpower", "hays", "dis ag", "tempton", "stadt ", "landratsamt", "freistaat", "bundes", "universität", "hochschule", "klinik", "krankenhaus", "caritas", "diakonie", "kirche", "schule", "catering", "gastronomie", "restaurant", "hotel"],
+  "industries": {
+    "tech": ["software", "it-dienst", "informationstechn", "saas", "cloud", "datenverarbeitung"],
+    "professional services": ["steuerberat", "wirtschaftspr", "rechtsanw", "unternehmensberat", "ingenieurb", "consulting"],
+    "finance": ["versicherung", "bank", "finanzdienst", "leasing"],
+    "media": ["agentur", "verlag", "medien", "werbung"],
+    "pharma": ["pharma", "medizintechnik", "biotech"],
+    "industrial": ["maschinenbau", "elektrotechnik", "automatisierung", "anlagenbau", "industrie", "fertigung"]
+  },
+  "points": {
+    "staff_100_500": 20, "staff_over_500": 14, "staff_50_99": 12, "staff_unknown": 5,
+    "canteen_no": 15, "canteen_unknown": 7, "canteen_yes": 0,
+    "industry": 10, "location": 5, "office_hr_ad": 15, "office_move": 10, "growth": 5, "food_benefit": 5,
+    "contact_role": 10, "contact_md": 5, "confidence": 5
+  }
+}

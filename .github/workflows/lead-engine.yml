@@ -1,0 +1,28 @@
+name: Lead engine
+on:
+  workflow_dispatch:
+    inputs:
+      city: {description: "City", required: true, default: "Nürnberg"}
+      radius: {description: "Radius in km", required: true, default: "25"}
+  schedule:
+    - cron: "17 5 * * 1"
+permissions: {contents: read}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: Find, enrich and score
+        env:
+          CITY: ${{ inputs.city || 'Nürnberg' }}
+          RADIUS: ${{ inputs.radius || '25' }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python -m lead_engine.run --city "$CITY" --radius "$RADIUS"
+      - uses: actions/upload-artifact@v4
+        with: {name: ranked-companies, path: output/, retention-days: 14}
