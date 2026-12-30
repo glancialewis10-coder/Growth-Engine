@@ -7,7 +7,7 @@ create table companies (
   checked_at timestamptz, created_at timestamptz not null default now(), unique (city, key),
   -- the brief's three conditions for a qualified lead
   constraint qualified_needs_proof check (stage not in ('Qualified','Tasting booked','Won') or
-    (coalesce((facts->'staff'->>'value')::int,0) >= 50 and facts->'contact'->>'name' is not null and length(coalesce(interest_evidence,'')) > 0)));
+    (coalesce((facts->'staff'->>'on_site')::int,0) >= 50 and facts->'contact'->>'name' is not null and length(coalesce(interest_evidence,'')) > 0)));
 create table inbound_leads (
   id uuid primary key default gen_random_uuid(), name text not null, company text not null, email text not null, headcount int not null check (headcount > 0),
   postcode text, answers jsonb not null default '{}', email_consent boolean not null default false, call_consent boolean not null default false,
@@ -39,3 +39,9 @@ do $$ declare t text; begin
     execute format('alter table %I enable row level security', t);
     execute format('create policy team on %I for all to authenticated using ((select is_team())) with check ((select is_team()))', t);
   end loop; end $$;
+create policy see_self on team for select to authenticated using (lower(email) = lower(coalesce(auth.jwt() ->> 'email', '')));
+revoke all on all tables in schema public from anon;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+revoke insert, update, delete on team from authenticated;
+grant usage on all sequences in schema public to authenticated, service_role;
+create index on inbound_leads (created_at desc); create index on messages (company_id); create index on calls (company_id); create index on tasks (company_id); create index on tasks (inbound_id); create index on activity (company_id);
