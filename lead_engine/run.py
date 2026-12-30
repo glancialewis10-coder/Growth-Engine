@@ -19,11 +19,13 @@ def build(c, osm, city, s, today):
     site, how = find.website(c, details[0] if details else {}, osm, city, log)
     docs = enrich.pages(site) if site else []
     alltext = docs + ads_text
+    listed, own_hr = enrich.careers(docs, s["office_hr_titles"])
     out = {"key": c["key"], "name": c["name"], "city": city, "website": site, "website_found_by": how,
-           "address": enrich.address(docs, ads), "staff": enrich.staff(alltext, city), "industry": enrich.industry(docs, ads_text, s),
+           "address": enrich.address(docs, ads, (osm.get(c["key"]) or {}).get("address")), "staff": enrich.staff(alltext, city), "industry": enrich.industry(docs, ads_text, s),
            "canteen": enrich.canteen(alltext), "contact": enrich.contact(docs, ads_text), "food": enrich.food(alltext), "move": enrich.move(docs, today.year),
-           "openings": len(ads), "pages_read": len(docs), "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+           "openings": max(len(ads), listed), "found_by": "job board" if ads else "OpenStreetMap", "pages_read": len(docs), "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if hr: out["office_hr_ad"] = {"title": hr.get("titel") or hr.get("beruf"), "date": hr.get("aktuelleVeroeffentlichungsdatum") or today.isoformat(), "source": find.ad_link(hr["refnr"])}
+    elif own_hr: out["office_hr_ad"] = {"title": own_hr[0], "date": None, "source": own_hr[1]}
     return score(out, s, today)
 
 def write(rows, out, city):
@@ -53,23 +55,29 @@ def main(argv=None, today=None):
     groups = find.group(ads, s)
     if not groups: log("No companies found. The job board may be down or changed."); return 1
     log(f"2/4 {len(groups)} companies from {len(ads)} ads. Looking up websites")
-    osm = find.osm_websites(a.city, a.radius, log)
+    osm = find.map_offices(a.city, a.radius, log)
     hrw = s["office_hr_titles"]
     pick = sorted(groups.values(), key=lambda c: (any(w in (x.get("titel") or x.get("beruf") or "").lower() for x in c["ads"] for w in hrw), len(c["ads"])), reverse=True)[:s["max_companies_to_enrich"]]
-    log(f"3/4 Reading public pages of {len(pick)} companies")
+    extra = [{"key": k, "name": o["name"], "ads": []} for k, o in osm.items()
+             if k and k not in groups and o["type"] not in s["map_office_types_skipped"] and not find.excluded(o["name"], s)][:s["max_map_offices"]]
+    pick += extra
+    log(f"3/4 Reading public pages of {len(pick)} companies ({len(extra)} from the map). This is the slow part")
     rows = []
     def one(c):
         try: return build(c, osm, a.city, s, today)
         except Exception as e: log(f"  skipped {c['name']}: {type(e).__name__}: {e}")
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for i, f in enumerate(as_completed([ex.submit(one, c) for c in pick]), 1):
             r = f.result()
-            if r: rows.append(r); log(f"  {i}/{len(pick)}  score {r['score']:>3}  {r['name']}")
+            # map offices are kept only when their own site confirms the size; most are too small
+            if r and (r["found_by"] == "job board" or (r["staff"] or {}).get("value", 0) >= s["min_staff"]): rows.append(r); log(f"  {i}/{len(pick)}  score {r['score']:>3}  {r['name']}")
+            elif i % 50 == 0: log(f"  {i}/{len(pick)}")
     order = {"target": 0, "check headcount": 1, "canteen alternative": 2, "too small": 3}
     rows.sort(key=lambda r: (order[r["list"]], -r["score"], r["name"]))
     slug = write(rows, Path(a.out), a.city); push(rows)
     fit = sum(r["list"] in ("target", "canteen alternative") for r in rows); two = sum(len(r["signals"]) >= 2 for r in rows)
     log(f"4/4 Done. {len(rows)} ranked, {fit} with confirmed 50+ staff, {two} with two or more signals, {sum(bool(r['website']) for r in rows)} websites found -> {a.out}/{slug}.csv")
+    for i, r in enumerate(rows[:60], 1): log(f"{i:>3} {r['score']:>3} {r['list'][:8]:<8} {r['name'][:42]:<42} staff {(r['staff'] or {}).get('value', '?')} ({(r['staff'] or {}).get('scope', '-')[:4]}) canteen {r['canteen']['value']} | {', '.join(r['signals'])}")
     if fit < 50: log("NOTE: fewer than 50 confirmed fits. Raise the radius or max_companies_to_enrich.")
     return 0
 

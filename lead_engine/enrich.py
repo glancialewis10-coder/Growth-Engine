@@ -93,11 +93,12 @@ def contact(docs, ads_text):
         m = re.search(rf"(?:Geschäftsführ(?:er|erin|ung|ende\w*)|Vorstand|Vertreten durch)[^\n:]{{0,50}}:?\s*\n?\s*(?:Herrn?|Frau)?\s*({NAME})", t)
         if m: return {"name": m.group(1), "role": "Managing director", "kind": "md", "source": url}
 
-def address(docs, ads):
+def address(docs, ads, mapped=None):
     for url, t in docs:
         m = re.search(r"([A-ZÄÖÜ][\w.\-äöüß ]{2,40}?(?:straße|str\.|weg|platz|allee|ring|gasse|damm|ufer)\s*\d+\s?[a-z]?)\s*[\n,]*\s*(?:D-)?(\d{5})\s+([A-ZÄÖÜ][\w\-äöüß]+)", t, re.I)
         if m: return {"value": f"{m[1].strip()}, {m[2]} {m[3]}", "source": url}
-    a = ads[0].get("arbeitsort") or {}
+    if mapped: return {"value": mapped, "source": "OpenStreetMap"}
+    a = (ads[0].get("arbeitsort") if ads else None) or {}
     if a.get("ort"): return {"value": " ".join(str(x) for x in (a.get("strasse"), a.get("plz"), a["ort"]) if x), "source": find.ad_link(ads[0]["refnr"])}
 
 def industry(docs, ads_text, s):
@@ -106,3 +107,11 @@ def industry(docs, ads_text, s):
         hits = {n: sum(t[:4000].lower().count(w) for w in ws) for n, ws in s["industries"].items()}
         n = max(hits, key=hits.get)
         if hits[n]: return {"value": n, "source": url}
+
+GENDER = r"\((?:[mwdfx]\s*[/|*]\s*){1,3}[mwdfx]\)|\(all genders\)|\(gn\)"
+
+def careers(docs, titles):
+    """Openings listed on the company's own site: how many, and the first office or HR role."""
+    lines = {l.strip(): url for url, t in docs for l in t.split("\n") if 8 < len(l.strip()) < 140 and re.search(GENDER, l, re.I)}
+    hr = next(((l, u) for l, u in lines.items() if any(w in l.lower() for w in titles)), None)
+    return len(lines), hr

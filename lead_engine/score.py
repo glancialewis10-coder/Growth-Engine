@@ -14,7 +14,9 @@ def score(c, s, today):
     i = c.get("industry"); add("Industry", P["industry"] if i else 0, 10, i["value"] if i else "Not a listed target industry")
     add("Location", P["location"], 5, "Inside the search radius")
     ad = c.get("office_hr_ad")
-    if ad:
+    if ad and not ad["date"]:
+        add("Office or HR job ad", P["office_hr_ad"] // 2, 15, f"\"{ad['title']}\", on the careers page, no date")
+    elif ad:
         age = (today - date.fromisoformat(ad["date"])).days
         fresh = age <= s["job_ad_fresh_days"]
         add("Office or HR job ad", P["office_hr_ad"] if fresh else P["office_hr_ad"] // 2, 15, f"\"{ad['title']}\", {age} days old")

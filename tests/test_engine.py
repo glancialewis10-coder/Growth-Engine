@@ -16,6 +16,7 @@ DETAIL = {"A1": {"stellenangebotsBeschreibung": "**Ihre Ansprechpartnerin:**\nFr
 SITE = {"https://www.muster-software.test": '<a href="/impressum">Impressum</a><a href="/news">News</a><script>999 Mitarbeiter</script><p>Software seit 2012. 180 Mitarbeitende in Teststadt, 2.400 Mitarbeiter weltweit</p>',
         "https://www.muster-software.test/impressum": "Musterstraße 5<br>99999 Teststadt<br>Geschäftsführer: Max Vorlage", "https://www.muster-software.test/news": "Umzug: Unser neues Büro ist seit Oktober 2026 offen. Wir haben keine Kantine.",
         "https://beispiel.test": '<a href="/karriere">Karriere</a>Maschinenbau mit 1.200 Beschäftigten', "https://beispiel.test/karriere": "Benefits: Betriebskantine, Parkplatz",
+        "https://karten.test": '<a href="/jobs">Jobs</a>120 Mitarbeiter in Teststadt', "https://karten.test/jobs": "<li>Office Manager (m/w/d)</li><li>Entwickler (w/m/d)</li>", "https://winzig.test": "Unser Team",
         "https://klein.test": "Wir sind 15 Mitarbeiter"}
 
 class R:
@@ -25,7 +26,9 @@ ref = lambda url: base64.b64decode(url.split("/")[-1]).decode()
 def fake(method, url, **kw):
     if "v6/jobs" in url: return R({"ergebnisliste": ADS if kw["params"]["was"] == "Office Manager" else []})
     if "jobdetails" in url: return R({**next((a for a in ADS if a["referenznummer"] == ref(url)), {}), **DETAIL.get(ref(url), {})})
-    if "overpass" in url: return R({"elements": []})
+    if "overpass" in url: return R({"elements": [{"tags": x} for x in (
+        {"name": "Karten Technik GmbH", "office": "it", "website": "https://karten.test"}, {"name": "Winzig IT GmbH", "office": "it", "website": "https://winzig.test"},
+        {"name": "Amt Teststadt", "office": "government", "website": "https://amt.test"})]})
     raise AssertionError(url)
 
 def test_run(tmp_path, monkeypatch):
@@ -44,7 +47,9 @@ def test_run(tmp_path, monkeypatch):
     assert next(l for l in b["score_lines"] if l["part"] == "Office or HR job ad")["points"] == 7   # old ad halves
     assert by["Klein & Fein GmbH"]["list"] == "too small"
     r = by["Rätsel Consulting GmbH"]; assert r["canteen"]["value"] == "unknown" and r["website"] is None and r["list"] == "check headcount"
-    assert len(list(csv.reader(open(tmp_path / "teststadt.csv", encoding="utf-8-sig")))) == 5
+    k = by["Karten Technik GmbH"]; assert k["found_by"] == "OpenStreetMap" and k["office_hr_ad"]["title"].startswith("Office Manager") and k["openings"] == 2 and k["list"] == "target"
+    assert "Winzig IT GmbH" not in by and "Amt Teststadt" not in by
+    assert len(list(csv.reader(open(tmp_path / "teststadt.csv", encoding="utf-8-sig")))) == 6
 
 def test_stops_when_refused(tmp_path, monkeypatch, capsys):
     r = R({}); r.status_code = 403; calls = []

@@ -63,7 +63,8 @@ def group(ads, s):
         c["ads"].append(a)
     return out
 
-def osm_websites(city, radius, log):
+def map_offices(city, radius, log):
+    """Offices and works on OpenStreetMap that publish a website: {company key: {name, website, type, address}}."""
     place = city.replace('"', "")
     near = f"(around.c:{radius * 1000})"
     q = f'[out:json][timeout:60];node[place~"^(city|town)$"][name="{place}"]->.c;(nwr{near}[name][office][website];nwr{near}[name][office]["contact:website"];nwr{near}[name][industrial][website];nwr{near}[name][man_made=works][website];);out tags;'
@@ -71,7 +72,7 @@ def osm_websites(city, radius, log):
         r = http.request("POST", "https://overpass-api.de/api/interpreter", data={"data": q}, headers={"User-Agent": http.UA}, timeout=90)
         found = {}
         for e in r.json()["elements"]:
-            t = e["tags"]; found[key(t["name"])] = t.get("website") or t.get("contact:website")
+            t = e["tags"]; found.setdefault(key(t["name"]), {"name": t["name"].strip(), "website": t.get("website") or t.get("contact:website"), "type": t.get("office") or "industrial", "address": f"{t.get('addr:street', '')} {t.get('addr:housenumber', '')}, {t.get('addr:postcode', '')} {t.get('addr:city', '')}".strip(" ,")})
         log(f"  OpenStreetMap: {len(found)} office websites"); return found
     except Exception as e:
         log(f"  OpenStreetMap unavailable ({type(e).__name__}); continuing without it"); return {}
@@ -109,21 +110,22 @@ def search_web(c, city, log):
     with _lock:                                   # the free plan allows only a few searches a minute
         time.sleep(max(0, 6.5 - (time.monotonic() - _last[0]))); _last[0] = time.monotonic()
         try:
-            r = http.request("POST", "https://api.firecrawl.dev/v1/search", tries=1, timeout=40, headers={"Authorization": f"Bearer {k}"},
+            r = http.request("POST", "https://api.firecrawl.dev/v2/search", tries=1, timeout=40, headers={"Authorization": f"Bearer {k}"},
                              json={"query": f"{c['name']} {city} Impressum", "limit": 5})
         except Exception as e: log(f"  Firecrawl search failed ({type(e).__name__})"); return None
         if r.status_code != 200:
             _warned.append(1); log({401: "  Firecrawl rejected the key: check it was pasted in full", 402: "  Firecrawl: no credits left"}.get(r.status_code, f"  Firecrawl answered {r.status_code}"))
             return None
-    for hit in r.json().get("data") or []:
+    for hit in (r.json().get("data") or {}).get("web") or []:
         u = usable(hit.get("url"), c["name"])
         if u: return u
 
 def website(c, detail, osm, city, log):
     """Cheapest source first. A link or search hit must share a word with the company name."""
-    for url, how, n in ((osm.get(c["key"]), "OpenStreetMap", None), (detail.get("allianzpartnerUrl"), "job ad link", c["name"])):
+    for url, how, n in (((osm.get(c["key"]) or {}).get("website"), "OpenStreetMap", None), (detail.get("allianzpartnerUrl"), "job ad link", c["name"])):
         u = usable(url, n)
         if u: return u, how
+    if not c["ads"]: return None, None
     u = guess(c)
     if u: return u, "address matched to company name"
     u = search_web(c, city, log)
