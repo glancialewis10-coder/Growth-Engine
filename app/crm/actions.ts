@@ -30,14 +30,14 @@ export async function createDrafts(f: FormData) {
   const { sb, name } = await team(), id = f.get("id"), wanted = String(f.get("persona") ?? "");
   const q = sb.from("companies").select("*"), { data, error } = await (id ? q.eq("id", uuid(id)) : q.limit(5000)); if (error) throw new Error("The database did not answer");
   const list = id ? (data as Company[]) : topTen(data as Company[]); let made = 0;
-  for (const c of list) {
-    if (!c.facts.contact?.name || c.do_not_contact) continue;
+  await Promise.all(list.map(async (c) => {
+    if (!c.facts.contact?.name || c.do_not_contact) return;
     const { data: had } = await sb.from("messages").select("id,step,status").eq("company_id", c.id), kept = new Set((had ?? []).filter((m) => m.status !== "draft").map((m) => m.step));
     const fresh = sequence(c, wanted in PERSONAS ? (wanted as Persona) : personaFor(c)).filter((m) => !kept.has(m.step)).map((m) => ({ ...m, company_id: c.id }));
     await sb.from("messages").delete().eq("company_id", c.id).eq("status", "draft");
     if (fresh.length) { const { error: e } = await sb.from("messages").insert(fresh); if (e) throw new Error("The drafts could not be saved"); made += fresh.length; }
     if (c.stage === "Found") await sb.from("companies").update({ stage: "Researched" }).eq("id", c.id);
-  }
+  }));
   await sb.from("activity").insert({ who: name, what: `created ${made} drafts${id ? "" : " for the top 10"}`, company_id: id ? uuid(id) : null });
   revalidatePath("/crm", "layout"); redirect(id ? `/crm/approvals?company=${id}` : "/crm/approvals");
 }
