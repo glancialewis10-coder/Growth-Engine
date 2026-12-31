@@ -1,0 +1,566 @@
+[
+ {
+  "id": 1,
+  "batch": 1,
+  "angle": "New office",
+  "persona": "Workplace or facility",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Neues Büro geplant. Und das Mittagessen?",
+  "hook_en": "New office planned. And lunch?",
+  "text_de": "Klären Sie es vor dem Umzug, nicht danach.",
+  "text_en": "Sort it out before the move, not after.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/01-new-office-workplace-or-facility.png",
+  "web": [
+   "01-new-office-workplace-or-facility.webp"
+  ]
+ },
+ {
+  "id": 2,
+  "batch": 1,
+  "angle": "Tax advantage",
+  "persona": "Finance",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "9,50 € Essen. 0 € Lohnsteuer auf den Zuschuss.",
+  "hook_en": "€9.50 meal. €0 wage tax on the subsidy.",
+  "text_de": "Wenn die Firma 4,80 € zahlt und die Person 4,70 €.",
+  "text_en": "If the company pays €4.80 and the person €4.70.",
+  "call_to_action": "Kosten ausrechnen",
+  "checks": "passed",
+  "files": "static/02-tax-advantage-finance.png",
+  "web": [
+   "02-tax-advantage-finance.webp"
+  ]
+ },
+ {
+  "id": 3,
+  "batch": 1,
+  "angle": "Lunch or pay rise",
+  "persona": "CEO",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Gleich viel netto. Weniger als die Hälfte der Kosten.",
+  "hook_en": "Same take-home. Less than half the cost.",
+  "text_de": "Ein Zuschuss zum Mittagessen gegen die gleiche Summe als Gehalt.",
+  "text_en": "A lunch subsidy against the same amount as pay.",
+  "call_to_action": "Kosten ausrechnen",
+  "checks": "passed",
+  "files": "static/03-lunch-or-pay-rise-ceo.png",
+  "web": [
+   "03-lunch-or-pay-rise-ceo.webp"
+  ]
+ },
+ {
+  "id": 4,
+  "batch": 1,
+  "angle": "Reason to come in",
+  "persona": "HR",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Für Tischkicker fährt niemand ins Büro.",
+  "hook_en": "Nobody commutes for table football.",
+  "text_de": "Für ein gutes Mittagessen mit dem Team vielleicht schon.",
+  "text_en": "For a good lunch with the team, maybe.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/04-reason-to-come-in-hr.png",
+  "web": [
+   "04-reason-to-come-in-hr.webp"
+  ]
+ },
+ {
+  "id": 5,
+  "batch": 1,
+  "angle": "Canteen without a kitchen",
+  "persona": "Workplace or facility",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Alles, was Sie für warmes Mittagessen nicht brauchen.",
+  "hook_en": "Everything you do not need for a warm lunch.",
+  "text_de": "Keine eigene Küche, kein Umbau.",
+  "text_en": "No kitchen of your own, no building work.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/05-canteen-without-a-kitchen-workplace-or-facility.png",
+  "web": [
+   "05-canteen-without-a-kitchen-workplace-or-facility.webp"
+  ]
+ },
+ {
+  "id": 6,
+  "batch": 1,
+  "angle": "Hiring",
+  "persona": "HR",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Der Obstkorb hat genug geleistet.",
+  "hook_en": "The fruit basket has done enough.",
+  "text_de": "Schreiben Sie etwas in die Stellenanzeige, worauf man sich freut.",
+  "text_en": "Put something in the job ad people look forward to.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/06-hiring-hr.png",
+  "web": [
+   "06-hiring-hr.webp"
+  ]
+ },
+ {
+  "id": 7,
+  "batch": 1,
+  "angle": "Less work",
+  "persona": "Office manager",
+  "format": "static",
+  "platform": "Meta",
+  "hook_de": "Sie sind nicht die Essenskasse.",
+  "hook_en": "You are not the lunch cashier.",
+  "text_de": "Bestellen, einsammeln, nachfragen: Das kann weg.",
+  "text_en": "Ordering, collecting, chasing: that can go.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/07-less-work-office-manager.png",
+  "web": [
+   "07-less-work-office-manager.webp"
+  ]
+ },
+ {
+  "id": 8,
+  "batch": 1,
+  "angle": "Time back",
+  "persona": "CEO",
+  "format": "static",
+  "platform": "Meta",
+  "hook_de": "Wie viel Pause bleibt nach der Schlange?",
+  "hook_en": "How much break is left after the queue?",
+  "text_de": "Essen im Büro heißt: Die Pause ist zum Essen da.",
+  "text_en": "Lunch at the office means the break is for eating.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/08-time-back-ceo.png",
+  "web": [
+   "08-time-back-ceo.webp"
+  ]
+ },
+ {
+  "id": 9,
+  "batch": 1,
+  "angle": "Starting in Nuremberg",
+  "persona": "Office manager",
+  "format": "static",
+  "platform": "Meta",
+  "hook_de": "Nürnberg, was gibt’s zu Mittag?",
+  "hook_en": "Nuremberg, what’s for lunch?",
+  "text_de": "Wir bereiten unseren Start vor. Sagen Sie uns, wo Ihr Büro ist.",
+  "text_en": "We are preparing our start. Tell us where your office is.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/09-starting-in-nuremberg-office-manager.png",
+  "web": [
+   "09-starting-in-nuremberg-office-manager.webp"
+  ]
+ },
+ {
+  "id": 10,
+  "batch": 1,
+  "angle": "Taste first",
+  "persona": "Procurement",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Erst essen. Dann entscheiden.",
+  "hook_en": "Eat first. Then decide.",
+  "text_de": "Ein Probeessen mit einem Team sagt mehr als ein Angebot.",
+  "text_en": "A tasting with one team says more than a quote.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/10-taste-first-procurement.png",
+  "web": [
+   "10-taste-first-procurement.webp"
+  ]
+ },
+ {
+  "id": 11,
+  "batch": 1,
+  "angle": "Same sandwich again",
+  "persona": "Office manager",
+  "format": "static",
+  "platform": "Meta",
+  "hook_de": "Montag Käse. Dienstag Käse. Mittwoch?",
+  "hook_en": "Monday cheese. Tuesday cheese. Wednesday?",
+  "text_de": "Zeit für etwas Warmes am Mittag.",
+  "text_en": "Time for something warm at midday.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/11-same-sandwich-again-office-manager.png",
+  "web": [
+   "11-same-sandwich-again-office-manager.webp"
+  ]
+ },
+ {
+  "id": 12,
+  "batch": 1,
+  "angle": "First day at work",
+  "persona": "HR",
+  "format": "static",
+  "platform": "LinkedIn",
+  "hook_de": "Erster Tag. Neuer Laptop. Und mit wem Mittag?",
+  "hook_en": "First day. New laptop. And lunch with whom?",
+  "text_de": "Am gemeinsamen Tisch lernt man sich schnell kennen.",
+  "text_en": "A shared table is a fast way to get to know people.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "static/12-first-day-at-work-hr.png",
+  "web": [
+   "12-first-day-at-work-hr.webp"
+  ]
+ },
+ {
+  "id": 13,
+  "batch": 1,
+  "angle": "Tax advantage",
+  "persona": "Finance",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Lunch-Zuschuss 2027 in vier Bildern",
+  "hook_en": "Lunch subsidy 2027 in four pictures",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Kosten ausrechnen",
+  "checks": "passed",
+  "files": "carousel/13-tax-advantage-finance-1.png carousel/13-tax-advantage-finance-2.png carousel/13-tax-advantage-finance-3.png carousel/13-tax-advantage-finance-4.png",
+  "web": [
+   "13-tax-advantage-finance-1.webp",
+   "13-tax-advantage-finance-2.webp",
+   "13-tax-advantage-finance-3.webp",
+   "13-tax-advantage-finance-4.webp"
+  ]
+ },
+ {
+  "id": 14,
+  "batch": 1,
+  "angle": "Lunch or pay rise",
+  "persona": "CEO",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Was kostet mehr: Mittagessen oder Gehalt?",
+  "hook_en": "What costs more: lunch or pay?",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Kosten ausrechnen",
+  "checks": "passed",
+  "files": "carousel/14-lunch-or-pay-rise-ceo-1.png carousel/14-lunch-or-pay-rise-ceo-2.png carousel/14-lunch-or-pay-rise-ceo-3.png carousel/14-lunch-or-pay-rise-ceo-4.png",
+  "web": [
+   "14-lunch-or-pay-rise-ceo-1.webp",
+   "14-lunch-or-pay-rise-ceo-2.webp",
+   "14-lunch-or-pay-rise-ceo-3.webp",
+   "14-lunch-or-pay-rise-ceo-4.webp"
+  ]
+ },
+ {
+  "id": 15,
+  "batch": 1,
+  "angle": "New office",
+  "persona": "Workplace or facility",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Umzugsliste: Was leicht vergessen wird",
+  "hook_en": "Moving checklist: what is easy to forget",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "carousel/15-new-office-workplace-or-facility-1.png carousel/15-new-office-workplace-or-facility-2.png carousel/15-new-office-workplace-or-facility-3.png carousel/15-new-office-workplace-or-facility-4.png",
+  "web": [
+   "15-new-office-workplace-or-facility-1.webp",
+   "15-new-office-workplace-or-facility-2.webp",
+   "15-new-office-workplace-or-facility-3.webp",
+   "15-new-office-workplace-or-facility-4.webp"
+  ]
+ },
+ {
+  "id": 16,
+  "batch": 1,
+  "angle": "Less work",
+  "persona": "Office manager",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Team-Bestellung, 11:40 Uhr. Ein Drama.",
+  "hook_en": "Team order, 11:40 am. A drama.",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "carousel/16-less-work-office-manager-1.png carousel/16-less-work-office-manager-2.png carousel/16-less-work-office-manager-3.png carousel/16-less-work-office-manager-4.png",
+  "web": [
+   "16-less-work-office-manager-1.webp",
+   "16-less-work-office-manager-2.webp",
+   "16-less-work-office-manager-3.webp",
+   "16-less-work-office-manager-4.webp"
+  ]
+ },
+ {
+  "id": 17,
+  "batch": 1,
+  "angle": "Canteen without a kitchen",
+  "persona": "Workplace or facility",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Kantine zu teuer? Lassen Sie die Küche weg.",
+  "hook_en": "Canteen too expensive? Leave out the kitchen.",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Kosten ausrechnen",
+  "checks": "passed",
+  "files": "carousel/17-canteen-without-a-kitchen-workplace-or-facility-1.png carousel/17-canteen-without-a-kitchen-workplace-or-facility-2.png carousel/17-canteen-without-a-kitchen-workplace-or-facility-3.png carousel/17-canteen-without-a-kitchen-workplace-or-facility-4.png",
+  "web": [
+   "17-canteen-without-a-kitchen-workplace-or-facility-1.webp",
+   "17-canteen-without-a-kitchen-workplace-or-facility-2.webp",
+   "17-canteen-without-a-kitchen-workplace-or-facility-3.webp",
+   "17-canteen-without-a-kitchen-workplace-or-facility-4.webp"
+  ]
+ },
+ {
+  "id": 18,
+  "batch": 1,
+  "angle": "Hiring",
+  "persona": "HR",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Zwei Zeilen aus fast jeder Stellenanzeige",
+  "hook_en": "Two lines from almost every job ad",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "carousel/18-hiring-hr-1.png carousel/18-hiring-hr-2.png carousel/18-hiring-hr-3.png carousel/18-hiring-hr-4.png",
+  "web": [
+   "18-hiring-hr-1.webp",
+   "18-hiring-hr-2.webp",
+   "18-hiring-hr-3.webp",
+   "18-hiring-hr-4.webp"
+  ]
+ },
+ {
+  "id": 19,
+  "batch": 1,
+  "angle": "Taste first",
+  "persona": "Procurement",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "So testen Sie einen Essensanbieter",
+  "hook_en": "How to test a lunch provider",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "carousel/19-taste-first-procurement-1.png carousel/19-taste-first-procurement-2.png carousel/19-taste-first-procurement-3.png carousel/19-taste-first-procurement-4.png",
+  "web": [
+   "19-taste-first-procurement-1.webp",
+   "19-taste-first-procurement-2.webp",
+   "19-taste-first-procurement-3.webp",
+   "19-taste-first-procurement-4.webp"
+  ]
+ },
+ {
+  "id": 20,
+  "batch": 1,
+  "angle": "Time back",
+  "persona": "CEO",
+  "format": "carousel",
+  "platform": "LinkedIn",
+  "hook_de": "Die Mittagspause, ehrlich aufgeteilt",
+  "hook_en": "The lunch break, honestly divided",
+  "text_de": "",
+  "text_en": "",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "carousel/20-time-back-ceo-1.png carousel/20-time-back-ceo-2.png carousel/20-time-back-ceo-3.png carousel/20-time-back-ceo-4.png",
+  "web": [
+   "20-time-back-ceo-1.webp",
+   "20-time-back-ceo-2.webp",
+   "20-time-back-ceo-3.webp",
+   "20-time-back-ceo-4.webp"
+  ]
+ },
+ {
+  "id": 21,
+  "batch": 1,
+  "angle": "New office",
+  "persona": "Workplace or facility",
+  "format": "video",
+  "platform": "LinkedIn",
+  "hook_de": "Empfang steht. Meetingraum steht.",
+  "hook_en": "Reception done. Meeting room done.",
+  "text_de": "Und wo gibt es Mittagessen?",
+  "text_en": "And where is lunch?",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "video/21-new-office-workplace-or-facility.mp4",
+  "web": [
+   "21-new-office-workplace-or-facility.mp4"
+  ]
+ },
+ {
+  "id": 22,
+  "batch": 1,
+  "angle": "Less work",
+  "persona": "Office manager",
+  "format": "video",
+  "platform": "Meta",
+  "hook_de": "„Wer hat noch nicht bezahlt?“",
+  "hook_en": "“Who hasn’t paid yet?”",
+  "text_de": "Diese Nachricht müssen Sie nie wieder schreiben.",
+  "text_en": "You never have to write this message again.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "video/22-less-work-office-manager.mp4",
+  "web": [
+   "22-less-work-office-manager.mp4"
+  ]
+ },
+ {
+  "id": 23,
+  "batch": 1,
+  "angle": "Same sandwich again",
+  "persona": "CEO",
+  "format": "video",
+  "platform": "Meta",
+  "hook_de": "Mo. Di. Mi. Do. Fr.",
+  "hook_en": "Mon. Tue. Wed. Thu. Fri.",
+  "text_de": "Fünf Tage, ein Brötchen. Ihr Team kann mehr vertragen.",
+  "text_en": "Five days, one sandwich. Your team could use more.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "video/23-same-sandwich-again-ceo.mp4",
+  "web": [
+   "23-same-sandwich-again-ceo.mp4"
+  ]
+ },
+ {
+  "id": 24,
+  "batch": 1,
+  "angle": "Reason to come in",
+  "persona": "HR",
+  "format": "video",
+  "platform": "LinkedIn",
+  "hook_de": "Dienstag, 10 Uhr. Wer ist da?",
+  "hook_en": "Tuesday, 10 am. Who is in?",
+  "text_de": "Geben Sie dem Büro einen guten Grund.",
+  "text_en": "Give the office a good reason.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "video/24-reason-to-come-in-hr.mp4",
+  "web": [
+   "24-reason-to-come-in-hr.mp4"
+  ]
+ },
+ {
+  "id": 25,
+  "batch": 1,
+  "angle": "First day at work",
+  "persona": "HR",
+  "format": "video",
+  "platform": "Meta",
+  "hook_de": "Neu im Team. Noch allein am Tisch.",
+  "hook_en": "New to the team. Still alone at the table.",
+  "text_de": "Beim Essen wird aus neu ganz schnell dabei.",
+  "text_en": "Over lunch, new quickly becomes part of it.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "video/25-first-day-at-work-hr.mp4",
+  "web": [
+   "25-first-day-at-work-hr.mp4"
+  ]
+ },
+ {
+  "id": 26,
+  "batch": 1,
+  "angle": "Lunch or pay rise",
+  "persona": "Finance",
+  "format": "video",
+  "platform": "LinkedIn",
+  "hook_de": "Zwei Benefits. Netto gleich viel.",
+  "hook_en": "Two benefits. Same take-home.",
+  "text_de": "Einer kostet die Firma weniger als die Hälfte.",
+  "text_en": "One costs the company less than half.",
+  "call_to_action": "Kosten ausrechnen",
+  "checks": "passed",
+  "files": "video/26-lunch-or-pay-rise-finance.mp4",
+  "web": [
+   "26-lunch-or-pay-rise-finance.mp4"
+  ]
+ },
+ {
+  "id": 27,
+  "batch": 1,
+  "angle": "Taste first",
+  "persona": "Office manager",
+  "format": "audio",
+  "platform": "Spotify",
+  "hook_de": "Magenknurren um halb zwölf",
+  "hook_en": "Stomach rumbling at half past eleven",
+  "text_de": "Es ist halb zwölf. Im Büro hört man zwei Dinge: Tastaturen. Und Mägen. Bella und Bona bringt Mittagessen ins Büro, und in Nürnberg bereiten wir gerade den Start vor. Erst probieren, dann entscheiden. Fragen Sie ein Probeessen für Ihr Team an.",
+  "text_en": "It is half past eleven. In the office you hear two things: keyboards. And stomachs. Bella and Bona brings lunch to the office, and we are preparing our start in Nuremberg. Taste first, then decide. Ask for a tasting for your team.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "audio/27-taste-first-office-manager-script.txt",
+  "web": [
+   "27-taste-first-office-manager-script.txt"
+  ]
+ },
+ {
+  "id": 28,
+  "batch": 1,
+  "angle": "Time back",
+  "persona": "CEO",
+  "format": "audio",
+  "platform": "Spotify",
+  "hook_de": "Die Schlange",
+  "hook_en": "The queue",
+  "text_de": "Sie hören gerade: eine Mittagspause. Genauer gesagt, die Schlange davor. Noch vier Leute. Jetzt drei. Mit Mittagessen im Büro ist die Pause wieder zum Essen da. Bella und Bona, bald in Nürnberg.",
+  "text_en": "You are listening to a lunch break. More precisely, the queue before it. Four more people. Now three. With lunch at the office, the break is for eating again. Bella and Bona, soon in Nuremberg.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "audio/28-time-back-ceo-script.txt",
+  "web": [
+   "28-time-back-ceo-script.txt"
+  ]
+ },
+ {
+  "id": 29,
+  "batch": 1,
+  "angle": "Less work",
+  "persona": "Office manager",
+  "format": "audio",
+  "platform": "Podcast",
+  "hook_de": "Der Kassensturz",
+  "hook_en": "Counting the cash",
+  "text_de": "Zwölf Euro von Tom. Acht von Aylin. Und wer hatte die Nudeln? Wenn Sie im Büro das Essen organisieren, kennen Sie das. Mit Bella und Bona müssen Sie kein Geld mehr einsammeln. Fragen Sie ein Probeessen an.",
+  "text_en": "Twelve euros from Tom. Eight from Aylin. And who had the pasta? If you organise lunch at the office, you know this. With Bella and Bona you no longer collect money. Ask for a tasting.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "audio/29-less-work-office-manager-script.txt",
+  "web": [
+   "29-less-work-office-manager-script.txt"
+  ]
+ },
+ {
+  "id": 30,
+  "batch": 1,
+  "angle": "Starting in Nuremberg",
+  "persona": "HR",
+  "format": "audio",
+  "platform": "Radio",
+  "hook_de": "Nürnberg hat Hunger",
+  "hook_en": "Nuremberg is hungry",
+  "text_de": "Nürnberg, eine Frage: Was gab es heute Mittag? Wenn die Antwort Brötchen am Schreibtisch war, haben wir einen Vorschlag. Bella und Bona bereitet den Start in Ihrer Stadt vor. Gemeinsam essen, mitten im Arbeitstag. Fragen Sie ein Probeessen an.",
+  "text_en": "Nuremberg, one question: what did you have for lunch today? If the answer was a sandwich at your desk, we have a suggestion. Bella and Bona is preparing to start in your city. Eating together, in the middle of the working day. Ask for a tasting.",
+  "call_to_action": "Probeessen anfragen",
+  "checks": "passed",
+  "files": "audio/30-starting-in-nuremberg-hr-script.txt",
+  "web": [
+   "30-starting-in-nuremberg-hr-script.txt"
+  ]
+ }
+]
