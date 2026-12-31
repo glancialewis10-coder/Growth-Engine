@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readResult, readTurns } from "../lib/calls.ts";
+test("only known outcomes are saved, consent needs a clear yes", () => { assert.equal(readResult({ outcome: "won" }), null); const r = readResult({ outcome: "tasting booked", interest_quote: "none", objections: ["price"], email_consent: "maybe" })!; assert.equal(r.email_consent, false); assert.equal(r.interest_quote, ""); assert.deepEqual(r.objections, ["price"]); assert.equal(readTurns([{ who: "x", text: "hi" }, { text: "" }]).length, 1); });
