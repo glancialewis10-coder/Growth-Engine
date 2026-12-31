@@ -38,7 +38,7 @@ def clean(rows, city):
         if m and (m["value"].lower() == "neubau" or not re.search(r"(?:firmensitz|hauptsitz|standort|büro|zentrale|ziehen)", m["quote"], re.I)): r["move"] = None
         a = r.get("office_hr_ad")
         if a and re.search(r"ausbildung|kauf(?:mann|frau|leute)", a["title"], re.I): r["office_hr_ad"] = None
-        for k in ("openings", "staff", "contact", "move", "office_hr_ad", "food", "address", "canteen", "industry"):
+        for k in ("openings", "staff", "contact", "move", "office_hr_ad", "food", "address", "canteen", "industry", "outreach"):
             if k in v: r[k] = v[k]
         pc = re.search(r"\b(\d{5})\b", (r.get("address") or {}).get("value", ""))
         r["local"] = v.get("local", not pc or not prefix or pc[1][:2] in prefix)
