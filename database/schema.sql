@@ -45,3 +45,22 @@ grant select, insert, update, delete on all tables in schema public to authentic
 revoke insert, update, delete on team from authenticated;
 grant usage on all sequences in schema public to authenticated, service_role;
 create index on inbound_leads (created_at desc); create index on messages (company_id); create index on calls (company_id); create index on tasks (company_id); create index on tasks (inbound_id); create index on activity (company_id);
+
+-- Lets the public calculator add a lead without the secret key. It can only add, never read.
+create or replace function public.submit_lead(p_name text, p_company text, p_email text, p_headcount int, p_postcode text, p_answers jsonb, p_consent_text text, p_route text, p_task text, p_due_days int)
+returns void language plpgsql security definer set search_path = '' as $$
+declare lead uuid;
+begin
+  if length(trim(coalesce(p_name,''))) not between 1 and 100 or length(trim(coalesce(p_company,''))) not between 1 and 150
+     or length(coalesce(p_email,'')) > 200 or coalesce(p_email,'') !~ '^[^[:space:]@<>,;]+@[^[:space:]@<>,;]+\.[^[:space:]@<>,;]{2,}$'
+     or coalesce(p_headcount,0) not between 1 and 20000 or coalesce(p_postcode,'') !~ '^[0-9]{5}$'
+     or length(coalesce(p_answers,'{}')::text) > 2000 or length(coalesce(p_consent_text,'')) > 500
+     or coalesce(p_route,'') not in ('hot','nurture','catering','other city') or length(coalesce(p_task,'')) not between 1 and 60 or coalesce(p_due_days,-1) not between 0 and 14
+  then raise exception 'invalid lead' using errcode = '22023'; end if;
+  if (select count(*) from public.inbound_leads where created_at > now() - interval '1 hour') >= 100 then raise exception 'too many leads' using errcode = '54000'; end if;
+  insert into public.inbound_leads (name, company, email, headcount, postcode, answers, consent_text, route, follow_up_status)
+    values (trim(p_name), trim(p_company), lower(p_email), p_headcount, p_postcode, coalesce(p_answers,'{}'), p_consent_text, p_route, 'not sent') returning id into lead;
+  insert into public.tasks (inbound_id, title, due) values (lead, p_task || ': ' || trim(p_company), current_date + p_due_days);
+  insert into public.activity (who, what) values ('Calculator', 'New lead: ' || trim(p_company) || ' (' || p_route || ')');
+end $$;
+revoke execute on function public.submit_lead from public; grant execute on function public.submit_lead to anon, authenticated;

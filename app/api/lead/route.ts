@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   const inputs = parseInputs(b.inputs), to = route(headcount, postcode), consent = b.consent === true;
   try {
     const lead = await saveLead({ name, company, email, headcount, postcode, answers: { ...inputs, lang }, consent_text: consent ? CONSENT[lang] : null, route: to.route }, { title: to.task, dueDays: to.dueDays });
-    const pdf = await resultPdf(company, inputs, lang), sent = await sendResult({ to: email, name, inputs, lang, pdf, confirmToken: consent ? lead.confirm_token : null });
-    await setFollowUp(lead.id, sent ? "sent" : "not sent"); return Response.json({ sent, consent, pdf });
+    const pdf = await resultPdf(company, inputs, lang), sent = !!lead.id && await sendResult({ to: email, name, inputs, lang, pdf, confirmToken: consent ? lead.confirm_token : null });
+    if (lead.id) await setFollowUp(lead.id, sent ? "sent" : "not sent"); return Response.json({ sent, consent, pdf });
   } catch (e) { console.error("lead failed", e instanceof Error ? e.message : "database error"); return Response.json({ error: "failed" }, { status: 500 }); }
 }
