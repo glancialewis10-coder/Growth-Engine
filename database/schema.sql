@@ -48,7 +48,7 @@ create index on inbound_leads (created_at desc); create index on messages (compa
 
 -- Lets the public calculator add a lead without the secret key. It can only add, never read.
 create or replace function public.submit_lead(p_name text, p_company text, p_email text, p_headcount int, p_postcode text, p_answers jsonb, p_consent_text text, p_route text, p_task text, p_due_days int)
-returns void language plpgsql security definer set search_path = '' as $$
+returns uuid language plpgsql security definer set search_path = '' as $$
 declare lead uuid;
 begin
   if length(trim(coalesce(p_name,''))) not between 1 and 100 or length(trim(coalesce(p_company,''))) not between 1 and 150
@@ -62,5 +62,10 @@ begin
     values (trim(p_name), trim(p_company), lower(p_email), p_headcount, p_postcode, coalesce(p_answers,'{}'), p_consent_text, p_route, 'not sent') returning id into lead;
   insert into public.tasks (inbound_id, title, due) values (lead, p_task || ': ' || trim(p_company), current_date + p_due_days);
   insert into public.activity (who, what) values ('Calculator', 'New lead: ' || trim(p_company) || ' (' || p_route || ')');
+  return lead;
 end $$;
 revoke execute on function public.submit_lead from public; grant execute on function public.submit_lead to anon, authenticated;
+-- Only flips a fresh lead from "not sent" to "sent".
+create function public.mark_follow_up_sent(p_lead uuid) returns void language sql security definer set search_path = '' as
+$$ update public.inbound_leads set follow_up_status = 'sent' where id = p_lead and follow_up_status = 'not sent' and created_at > now() - interval '10 minutes' $$;
+revoke execute on function public.mark_follow_up_sent from public; grant execute on function public.mark_follow_up_sent to anon, authenticated;

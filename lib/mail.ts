@@ -8,6 +8,6 @@ export async function sendResult(o: { to: string; name: string; inputs: Inputs; 
     : `Hello ${o.name},\n\nYour calculation is attached as a PDF. With your numbers, the lunch subsidy costs about ${m} a month.\n${link ? `\nYou ticked that you would like further emails. Please confirm here:\n${link}\nWithout confirmation we will not write again.\n` : ""}\n${COPY.en.notice}`;
   try {
     const res = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(10000), headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ from, to: [o.to], subject: de ? "Ihre Mittagessen-Rechnung" : "Your lunch calculation", text, attachments: [{ filename: de ? "mittagessen-rechnung.pdf" : "lunch-calculation.pdf", content: o.pdf }] }) });
-    if (!res.ok) console.error("mail refused", res.status); return res.ok;
+    if (!res.ok) console.error("mail refused", res.status, (await res.text()).slice(0, 200)); return res.ok;
   } catch { console.error("mail service not reachable"); return false; }
 }
