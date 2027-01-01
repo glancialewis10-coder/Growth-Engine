@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 letters, reach, qual, letter_cost, hours, wage = 120, .30, .28, 2.5, 30, 35
 li, li_lead, li_q, go, go_lead, go_q = 2000, 100, .35, 500, 50, .30
-tasting, tools, on_list, running = 500, 100, 53, {"Vercel": 20, "Supabase": 25, "ElevenLabs": 22, "Firecrawl": 19}
+tasting, tools, on_list, running = 500, 100, 52, {"Vercel": 20, "Supabase": 25, "ElevenLabs": 22, "Firecrawl": 19}
 talks = round(letters * reach); q1 = round(talks * qual); q2 = round(li / li_lead * li_q); q3 = round(go / go_lead * go_q); total = q1 + q2 + q3
 out = letters * letter_cost + hours * wage; allin = out + li + go + tasting + tools; cash = allin - hours * wage
 moved = 1000; per_company = letter_cost + hours * wage / letters; extra = moved / per_company; won = extra * q1 / letters
