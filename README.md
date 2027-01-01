@@ -15,7 +15,7 @@ A case study by Glancia Lewis. One system that finds companies, prepares outreac
 
 ## Run the lead engine for any city
 
-On GitHub: **Actions**, **Lead engine**, **Run workflow**, then type a city. It also runs every Monday. The ranked list is attached to the finished run.
+On GitHub: **Actions**, **Lead engine**, **Run workflow**, then type a city. It also runs every Monday. The ranked list shows in the finished run. Full lists name real people, so they are only attached while the repository is private.
 
 On a computer:
 
