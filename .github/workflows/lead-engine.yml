@@ -24,5 +24,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python -m lead_engine.run --city "$CITY" --radius "$RADIUS"
+      # The list names real people, so a public repository never offers it for download.
       - uses: actions/upload-artifact@v4
+        if: ${{ github.event.repository.private }}
         with: {name: ranked-companies, path: output/, retention-days: 14}
