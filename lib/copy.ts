@@ -12,9 +12,9 @@ export const COPY = {
     headcount: "Mitarbeitende am Standort", days: "Tage mit Mittagessen pro Woche", uptake: "So viele essen mit", price: "Preis pro Essen",
     month: "im Monat für die Firma", meals: "Essen pro Monat", person: "pro Person, die mitisst", year: "im Jahr", tax: "davon Pauschalsteuer (25 %)", raise: "Gleicher Nettobetrag als Gehaltserhöhung, im Monat",
     fine: "Werte für 2027: Sachbezugswert 4,70 €, höchstens 7,80 € Zuschuss pro Arbeitstag. Gehaltsvergleich mit 45 % Abzügen und 21 % Arbeitgeberanteil gerechnet. Pauschalsteuer ohne Soli und Kirchensteuer. Eine Schätzung, keine Steuerberatung.",
-    askH: "Die Rechnung als PDF für Ihre Chefin oder Ihren Chef", askP: "Eine Seite mit Ihren Zahlen, der Steuerregel und den Annahmen. Wir schicken sie an Ihre E-Mail-Adresse.",
+    askH: "Die Berechnung als PDF für Ihre Chefin oder Ihren Chef", askP: "Eine Seite mit Ihren Zahlen, der Steuerregel und den Annahmen. Wir schicken sie an Ihre E-Mail-Adresse.",
     name: "Name", company: "Firma", email: "Geschäftliche E-Mail", postcode: "Postleitzahl", go: "PDF schicken", going: "Wird geschickt …", privacy: "Datenschutz", optional: "Freiwillig:",
-    doneH: "Ihre Rechnung ist fertig", sent: "Wir haben sie an Ihre E-Mail-Adresse geschickt.", notSent: "Ihre Anfrage ist gespeichert. Der E-Mail-Versand ist in dieser Demo noch ausgeschaltet, laden Sie das PDF hier herunter.", confirm: "Für weitere E-Mails bestätigen Sie bitte noch den Link in der Nachricht.", download: "PDF herunterladen", error: "Das hat nicht geklappt. Prüfen Sie die Felder und versuchen Sie es noch einmal.",
+    doneH: "Ihre Berechnung ist fertig", sent: "Wir haben sie an Ihre E-Mail-Adresse geschickt.", notSent: "Ihre Anfrage ist gespeichert. Der E-Mail-Versand ist in dieser Demo noch ausgeschaltet, laden Sie das PDF hier herunter.", confirm: "Für weitere E-Mails bestätigen Sie bitte noch den Link in der Nachricht.", download: "PDF herunterladen", error: "Das hat nicht geklappt. Prüfen Sie die Felder und versuchen Sie es noch einmal.",
   },
   en: {
     notice: "Demo for a case study. Not an official Bella&Bona page.", other: "Deutsch", h1: "Who pays what for lunch?",
