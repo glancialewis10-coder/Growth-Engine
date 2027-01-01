@@ -504,8 +504,9 @@
   "text_en": "It is half past eleven. In the office you hear two things: keyboards. And stomachs. Bella and Bona brings lunch to the office, and we are preparing our start in Nuremberg. Taste first, then decide. Ask for a tasting for your team.",
   "call_to_action": "Probeessen anfragen",
   "checks": "passed",
-  "files": "audio/27-taste-first-office-manager-script.txt",
+  "files": "audio/27-taste-first-office-manager.mp3 audio/27-taste-first-office-manager-script.txt",
   "web": [
+   "27-taste-first-office-manager.mp3",
    "27-taste-first-office-manager-script.txt"
   ]
  },
@@ -522,8 +523,9 @@
   "text_en": "You are listening to a lunch break. More precisely, the queue before it. Four more people. Now three. With lunch at the office, the break is for eating again. Bella and Bona, soon in Nuremberg.",
   "call_to_action": "Probeessen anfragen",
   "checks": "passed",
-  "files": "audio/28-time-back-ceo-script.txt",
+  "files": "audio/28-time-back-ceo.mp3 audio/28-time-back-ceo-script.txt",
   "web": [
+   "28-time-back-ceo.mp3",
    "28-time-back-ceo-script.txt"
   ]
  },
@@ -540,8 +542,9 @@
   "text_en": "Twelve euros from Tom. Eight from Aylin. And who had the pasta? If you organise lunch at the office, you know this. With Bella and Bona you no longer collect money. Ask for a tasting.",
   "call_to_action": "Probeessen anfragen",
   "checks": "passed",
-  "files": "audio/29-less-work-office-manager-script.txt",
+  "files": "audio/29-less-work-office-manager.mp3 audio/29-less-work-office-manager-script.txt",
   "web": [
+   "29-less-work-office-manager.mp3",
    "29-less-work-office-manager-script.txt"
   ]
  },

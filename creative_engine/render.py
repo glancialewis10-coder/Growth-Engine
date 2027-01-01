@@ -31,6 +31,8 @@ def main():
             d = OUT / b["format"]; d.mkdir(parents=True, exist_ok=True); bad = check(b); files = []
             if b["format"] == "audio":
                 f = d / f"{b['name']}-script.txt"; f.write_text(f"{b['hook'][0]}\n\n{b['body'][0]}\n\n--- English ---\n{b['hook'][1]}\n\n{b['body'][1]}\n"); files = [f]
+                voice = HERE / "audio" / f"{b['name']}.mp3"   # recorded with an ElevenLabs voice, one file per script
+                if voice.exists(): shutil.copy(voice, d / voice.name); files = [d / voice.name, f]
             else:
                 v = b["format"] == "video"; H = 1920 if v else 1350; pg = br.new_page(viewport={"width": 1080, "height": H})
                 with tempfile.TemporaryDirectory() as t:
