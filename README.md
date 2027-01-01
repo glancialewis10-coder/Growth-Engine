@@ -39,13 +39,14 @@ npm test && python -m pytest tests                  # tests
 
 ## Tools
 
-**Used:** Claude (code, texts and checks), Python, GitHub Actions, Google Colab, the job board of the Bundesagentur für Arbeit, OpenStreetMap, Firecrawl, Next.js, Vercel, Supabase, ElevenLabs, Playwright and ffmpeg.
+**Used:** Claude (code, texts and checks), Python, GitHub Actions, Google Colab, the job board of the Bundesagentur für Arbeit, OpenStreetMap, Firecrawl, Next.js, Vercel, Supabase, ElevenLabs, Resend, Playwright and ffmpeg.
 
-**Proposed, not used yet:** Resend for the follow-up email (the code is ready), LinkedIn Ads and Google Ads, a letter printing service, and a native speaker to check the German texts.
+**Proposed, not used yet:** LinkedIn Ads and Google Ads, a letter printing service and a native speaker to check the German texts.
 
 ## Known limits
 
 - Staff numbers on site are often estimates from a company total. The list says how each one was worked out.
 - Most websites do not say whether there is a canteen, so many entries say "unknown".
 - Contacts come from public pages and registers. Not every company has one yet.
+- The follow-up email only reaches the account owner until Bella&Bona connects its own domain.
 - The company list names real people, so it is not in this repository.
